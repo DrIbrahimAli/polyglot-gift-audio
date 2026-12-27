@@ -3,57 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>اختبار الأصوات — اليوم ٠١ (Gemini 3.8 Flash TTS)</title>
+  <title>العينة التجريبية (L01 / L14 / L20) — fr-fr-csagent-3</title>
   <style>
     :root { --ink:#26221e; --muted:#5c554e; --accent:#8c4a32; --paper:#f8f4ec; --card:#fffdf9; --rule:#d9cfc1; }
     * { box-sizing:border-box; }
     body { margin:0; padding:18px 14px 40px; background:var(--paper); color:var(--ink); font-family:system-ui,-apple-system,sans-serif; line-height:1.6; }
     .wrap { max-width:680px; margin:0 auto; }
-    h1 { margin:0 0 4px; font-size:1.5rem; color:var(--accent); }
-    p.sub { margin:0 0 18px; color:var(--muted); font-size:0.92rem; }
-    .card { background:var(--card); border:1px solid var(--rule); border-radius:12px; padding:14px 16px; margin-bottom:12px; }
-    .card.baseline { border-style:dashed; opacity:0.9; }
-    .title { font-weight:700; font-size:1rem; margin-bottom:2px; direction:ltr; text-align:left; }
-    .meta { color:var(--muted); font-size:0.82rem; margin-bottom:8px; direction:ltr; text-align:left; }
+    h1 { margin:0 0 4px; font-size:1.45rem; color:var(--accent); }
+    p.sub { margin:0 0 18px; color:var(--muted); font-size:0.9rem; }
+    .card { background:var(--card); border:1px solid var(--rule); border-radius:12px; padding:14px 16px; margin-bottom:14px; }
+    .title { font-weight:700; font-size:1.05rem; margin-bottom:2px; }
+    .meta { color:var(--muted); font-size:0.8rem; margin-bottom:8px; direction:ltr; text-align:left; }
     audio { width:100%; height:40px; }
-    .story { background:var(--card); border-right:3px solid var(--accent); padding:12px 14px; border-radius:8px; margin-top:18px; direction:ltr; text-align:left; font-family:Georgia,serif; font-size:0.96rem; line-height:1.55; }
+    details { margin-top:10px; }
+    summary { cursor:pointer; color:var(--accent); font-size:0.85rem; font-weight:600; }
+    .story { background:var(--paper); border-right:3px solid var(--accent); padding:10px 12px; border-radius:8px; margin:8px 0; direction:ltr; text-align:left; font-family:Georgia,serif; font-size:0.94rem; line-height:1.5; }
+    .base-label { color:var(--muted); font-size:0.78rem; margin:6px 0 4px; direction:ltr; text-align:left; }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <h1>اختبار أصوات Gemini 3.8 Flash TTS — اليوم ٠١</h1>
-    <p class="sub">Un café très sérieux · 128 kbps mono MP3 · مقارنة 3 أصوات باريسية مع النسخة السابقة</p>
+    <h1>العينة التجريبية — 3 دروس بصوت fr-fr-csagent-3</h1>
+    <p class="sub">Gemini 3.8 Flash TTS · 128 kbps mono MP3 · اليوم ٠١ و ١٤ و ٢٠ (قبل التعميم على الـ ٦٠ درسًا)</p>
     
     <section class="card">
-      <div class="title">Candidate A — Velvety & Unhurried (54yo Paris, low pitch)</div>
-      <div class="meta">Voice ID: <code>fr-fr-tutor-2</code> · 26.4s · 413.7 KiB · gemini-3.8-flash-tts</div>
-      <audio controls preload="metadata" src="L01_fr-fr-tutor-2.mp3"></audio>
-    </section>
-    <section class="card">
-      <div class="title">Candidate B — Warm NPR Storyteller (41yo Paris, medium pitch)</div>
-      <div class="meta">Voice ID: <code>fr-fr-tutor-4</code> · 29.8s · 466.2 KiB · gemini-3.8-flash-tts</div>
-      <audio controls preload="metadata" src="L01_fr-fr-tutor-4.mp3"></audio>
-    </section>
-    <section class="card">
-      <div class="title">Candidate C — Textured & Soothing (51yo Paris, medium pitch)</div>
-      <div class="meta">Voice ID: <code>fr-fr-csagent-3</code> · 28.7s · 450.0 KiB · gemini-3.8-flash-tts</div>
+      <div class="title">اليوم ٠١ — Un café très sérieux</div>
+      <div class="meta">Waiter &amp; patron dialogue (classic café comedy) · <code>fr-fr-csagent-3</code> · 28.8s · 450.0 KiB · 128 kbps</div>
       <audio controls preload="metadata" src="L01_fr-fr-csagent-3.mp3"></audio>
+      <details>
+        <summary>النص المطبوع + مقارنة بالنسخة السابقة (edge-tts)</summary>
+        <div class="story">Un matin, à Saint-Germain, un garçon très sérieux arrive.<br>« Bonjour, madame ! Un café ? »<br>« Bonjour ! Oui, un café chaud, s&#x27;il vous plaît. »<br>Le garçon prépare une tasse comme un grand rituel.<br>« Voilà une tasse chaude, madame ! »<br>« Merci… mais où est la soucoupe ? »<br>Le garçon regarde le plateau : la tasse est sur la table, mais la soucoupe reste sur le plateau !</div>
+        <div class="base-label">Previous edge-tts baseline (DeniseNeural, 48 kbps):</div>
+        <audio controls preload="none" src="../A1/L01.mp3"></audio>
+      </details>
     </section>
-    <section class="card baseline">
-      <div class="title">Baseline — Previous edge-tts (fr-FR-DeniseNeural, -5%, 48 kbps)</div>
-      <div class="meta">For A/B comparison against the earlier track</div>
-      <audio controls preload="metadata" src="../A1/L01.mp3"></audio>
+    <section class="card">
+      <div class="title">اليوم ١٤ — Diagnostic d&#x27;un serveur tragique</div>
+      <div class="meta">Theatrical opera waiter + &lt;sigh&gt; + dry physician wit · <code>fr-fr-csagent-3</code> · 32.8s · 514.5 KiB · 128 kbps</div>
+      <audio controls preload="metadata" src="L14_fr-fr-csagent-3.mp3"></audio>
+      <details>
+        <summary>النص المطبوع + مقارنة بالنسخة السابقة (edge-tts)</summary>
+        <div class="story">À l&#x27;heure du café, un homme en tablier blanc travaille toujours trop vite.<br>Devant un pichet vide, il soupire comme un héros d&#x27;opéra : « Quelle tragédie ! »<br>À la table libre, le médecin observe ce rythme dramatique.<br>« Monsieur, mon diagnostic est clair : fatigue d&#x27;opéra aiguë ! »<br>« Vous devez respirer doucement et prendre dix secondes de repos. »<br>L&#x27;homme s&#x27;assoit, respire… et soupire encore, mais avec un sourire !</div>
+        <div class="base-label">Previous edge-tts baseline (DeniseNeural, 48 kbps):</div>
+        <audio controls preload="none" src="../A1/L14.mp3"></audio>
+      </details>
     </section>
-    <div class="story">
-      <strong>L01 Printed Text (verbatim):</strong><br>
-      Un matin, à Saint-Germain, un garçon très sérieux arrive.<br>
-      « Bonjour, madame ! Un café ? »<br>
-      « Bonjour ! Oui, un café chaud, s'il vous plaît. »<br>
-      Le garçon prépare une tasse comme un grand rituel.<br>
-      « Voilà une tasse chaude, madame ! »<br>
-      « Merci… mais où est la soucoupe ? »<br>
-      Le garçon regarde le plateau : la tasse est sur la table, mais la soucoupe reste sur le plateau !
-    </div>
+    <section class="card">
+      <div class="title">اليوم ٢٠ — À huit heures précises</div>
+      <div class="meta">Two brothers + reporting clauses (déclare / ajoute-t-il) + punchline · <code>fr-fr-csagent-3</code> · 29.4s · 460.5 KiB · 128 kbps</div>
+      <audio controls preload="metadata" src="L20_fr-fr-csagent-3.mp3"></audio>
+      <details>
+        <summary>النص المطبوع + مقارنة بالنسخة السابقة (edge-tts)</summary>
+        <div class="story">« Bonjour ! J&#x27;aime arriver tôt à un rendez-vous », déclare Henri avec fierté.<br>Il regarde sa vieille montre : sept heures cinquante-neuf, pas une minute de retard !<br>« Moi, j&#x27;arrive toujours avant l&#x27;heure, jamais après, jamais trop tard », ajoute-t-il.<br>Son frère sourit doucement entre le beurre, la confiture et le grand miroir.<br>« Tu as raison, Henri… mais au café, il est neuf heures vingt ! »<br>Henri écoute sa montre en silence : elle est arrêtée depuis hier soir !</div>
+        <div class="base-label">Previous edge-tts baseline (DeniseNeural, 48 kbps):</div>
+        <audio controls preload="none" src="../A1/L20.mp3"></audio>
+      </details>
+    </section>
   </main>
 </body>
 </html>
