@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الفرنسية في ستّين صباحًا — التسجيلات الصوتية (A1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=EB+Garamond:ital,wght@0,500;0,700;1,400&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #26221e;
+      --muted: #5c554e;
+      --accent: #8c4a32;
+      --accent-soft: #f2e8dc;
+      --paper: #f8f4ec;
+      --card: #fffdf9;
+      --rule: #d9cfc1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0 0 116px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 2px solid var(--accent);
+      padding: 20px 16px 16px;
+      text-align: center;
+    }
+    .kicker {
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    h1 {
+      font-family: 'Amiri', Georgia, serif;
+      font-size: 1.85rem;
+      margin: 4px 0 2px;
+      line-height: 1.3;
+    }
+    .subtitle-fr {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-style: italic;
+      color: var(--muted);
+      font-size: 1.1rem;
+      direction: ltr;
+      display: inline-block;
+    }
+    .header-links {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 0.82rem;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .pill.spotify { border-color: #1db95466; color: #167a3a; }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px 14px 20px;
+    }
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    #search {
+      flex: 1 1 200px;
+      padding: 10px 12px;
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      background: var(--card);
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+    .toggle-btn {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--rule);
+      background: var(--card);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .toggle-btn.on {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .list {
+      display: grid;
+      gap: 8px;
+    }
+    .item {
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .item:hover { border-color: var(--accent); }
+    .item.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.9rem;
+    }
+    .item.active .badge {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .titles { min-width: 0; }
+    .title-ar {
+      font-family: 'Amiri', serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .title-fr {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 0.98rem;
+      color: var(--muted);
+      direction: ltr;
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .play-icon {
+      font-size: 1.05rem;
+      color: var(--accent);
+      padding: 4px 6px;
+    }
+    .player-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--card);
+      border-top: 2px solid var(--accent);
+      box-shadow: 0 -6px 24px rgba(38, 34, 30, 0.12);
+      padding: 10px 14px 12px;
+      z-index: 20;
+    }
+    .player-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .now-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .now-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .now-fr {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-style: italic;
+      color: var(--muted);
+      direction: ltr;
+      margin-inline-start: 6px;
+      font-weight: 500;
+    }
+    .controls {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .ctrl-btn {
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ctrl-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    audio {
+      width: 100%;
+      height: 36px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="kicker">سلسلة قصص المقهى لتعلّم اللغات — المستوى A1</div>
+    <h1>الفرنسية في ستّين صباحًا</h1>
+    <div class="subtitle-fr">Français — A1 · Enregistrements audio des 60 histoires</div>
+    <div class="header-links">
+      <span class="pill">٦٠ تسجيلًا صوتيًا (Denise · -5%)</span>
+      <a class="pill spotify" href="https://open.spotify.com/playlist/5FtIMbVwnhduFGHRd25KNP" target="_blank" rel="noopener">قائمة أغاني السبعينيات–التسعينيات على Spotify ♫</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="ابحثي برقم اليوم أو العنوان (عربي أو فرنسي)..." aria-label="بحث في الدروس">
+      <button id="autoNext" class="toggle-btn on" type="button">تشغيل متواصل: مفعّل</button>
+    </div>
+    <div id="list" class="list"></div>
+  </main>
+
+  <div class="player-bar">
+    <div class="player-inner">
+      <div class="now-row">
+        <div id="nowPlaying" class="now-label">اختاري أيّ درسٍ للاستماع إلى القصة بالفرنسية</div>
+        <div class="controls">
+          <button class="ctrl-btn" id="prevBtn" type="button" title="الدرس السابق">السابق</button>
+          <button class="ctrl-btn" id="nextBtn" type="button" title="الدرس التالي">التالي</button>
+          <button class="ctrl-btn speed" data-rate="0.85" type="button">0.85×</button>
+          <button class="ctrl-btn speed active" data-rate="1" type="button">1×</button>
+          <button class="ctrl-btn speed" data-rate="1.15" type="button">1.15×</button>
+        </div>
+      </div>
+      <audio id="audio" controls preload="none"></audio>
+    </div>
+  </div>
+
+  <script>
+    const LESSONS = [{"id": "L01", "day": 1, "title_ar": "قهوةٌ جادّةٌ جدًّا", "title_fr": "Un café très sérieux", "src": "A1/L01.mp3"}, {"id": "L02", "day": 2, "title_ar": "مظلّة الجار", "title_fr": "Le parapluie du voisin", "src": "A1/L02.mp3"}, {"id": "L03", "day": 3, "title_ar": "الطاولة قرب النافذة", "title_fr": "La table près de la fenêtre", "src": "A1/L03.mp3"}, {"id": "L04", "day": 4, "title_ar": "الكرواسونان", "title_fr": "Les deux croissants", "src": "A1/L04.mp3"}, {"id": "L05", "day": 5, "title_ar": "أنا الزبون الهادئ", "title_fr": "Je suis le client calme", "src": "A1/L05.mp3"}, {"id": "L06", "day": 6, "title_ar": "إنها أسطوانةٌ حقيقية", "title_fr": "C'est un vrai disque", "src": "A1/L06.mp3"}, {"id": "L07", "day": 7, "title_ar": "وصفةٌ طبية لفطيرة", "title_fr": "Ordonnance pour une tarte", "src": "A1/L07.mp3"}, {"id": "L08", "day": 8, "title_ar": "لديّ جيبٌ سرّي", "title_fr": "J'ai une poche secrète", "src": "A1/L08.mp3"}, {"id": "L09", "day": 9, "title_ar": "الخيّاط يتكلّم بهدوء", "title_fr": "Le tailleur parle doucement", "src": "A1/L09.mp3"}, {"id": "L10", "day": 10, "title_ar": "أنا لا أشرب الشاي", "title_fr": "Je ne bois pas de thé", "src": "A1/L10.mp3"}, {"id": "L11", "day": 11, "title_ar": "هل هذا حرير؟", "title_fr": "Est-ce que c'est de la soie ?", "src": "A1/L11.mp3"}, {"id": "L12", "day": 12, "title_ar": "القبعة الكبيرة جدًّا", "title_fr": "Le chapeau trop grand", "src": "A1/L12.mp3"}, {"id": "L13", "day": 13, "title_ar": "معطفٌ أحمر صغير", "title_fr": "Un petit manteau rouge", "src": "A1/L13.mp3"}, {"id": "L14", "day": 14, "title_ar": "تشخيص نادلٍ مسرحي", "title_fr": "Diagnostic d'un serveur tragique", "src": "A1/L14.mp3"}, {"id": "L15", "day": 15, "title_ar": "أسطوانتي وشريطك", "title_fr": "Mon disque, ta cassette", "src": "A1/L15.mp3"}, {"id": "L16", "day": 16, "title_ar": "هذه السترة المخملية", "title_fr": "Cette veste en velours", "src": "A1/L16.mp3"}, {"id": "L17", "day": 17, "title_ar": "عند زاوية سوق التحف", "title_fr": "Au coin du marché aux puces", "src": "A1/L17.mp3"}, {"id": "L18", "day": 18, "title_ar": "سكرٌ وقشدةٌ وهدوء", "title_fr": "Du sucre, de la crème, du calme", "src": "A1/L18.mp3"}, {"id": "L19", "day": 19, "title_ar": "تحت المطر في ليون", "title_fr": "Sous la pluie à Lyon", "src": "A1/L19.mp3"}, {"id": "L20", "day": 20, "title_ar": "في الثامنة تمامًا", "title_fr": "À huit heures précises", "src": "A1/L20.mp3"}, {"id": "L21", "day": 21, "title_ar": "أين صندوق بائع الأسطوانات؟", "title_fr": "Où est la caisse du disquaire ?", "src": "A1/L21.mp3"}, {"id": "L22", "day": 22, "title_ar": "استراحة القهوة العلاجية", "title_fr": "La pause-café thérapeutique", "src": "A1/L22.mp3"}, {"id": "L23", "day": 23, "title_ar": "الزرّ المفقود", "title_fr": "Le bouton perdu", "src": "A1/L23.mp3"}, {"id": "L24", "day": 24, "title_ar": "تذكرةٌ للسينما", "title_fr": "Un billet pour le cinéma", "src": "A1/L24.mp3"}, {"id": "L25", "day": 25, "title_ar": "زهورٌ عند بائع الكتب", "title_fr": "Des fleurs chez le libraire", "src": "A1/L25.mp3"}, {"id": "L26", "day": 26, "title_ar": "المرآة الصريحة جدًّا", "title_fr": "Le miroir trop honnête", "src": "A1/L26.mp3"}, {"id": "L27", "day": 27, "title_ar": "أدفأ من الشتاء", "title_fr": "Plus chaud que l'hiver", "src": "A1/L27.mp3"}, {"id": "L28", "day": 28, "title_ar": "أمام واجهة الحرير", "title_fr": "Devant la vitrine de soie", "src": "A1/L28.mp3"}, {"id": "L29", "day": 29, "title_ar": "نبضٌ متسارع أمام أسطوانة", "title_fr": "Pouls accéléré devant un vinyle", "src": "A1/L29.mp3"}, {"id": "L30", "day": 30, "title_ar": "لا ضجيج أثناء الأغنية", "title_fr": "Pas de bruit pendant la chanson", "src": "A1/L30.mp3"}, {"id": "L31", "day": 31, "title_ar": "أستيقظ متأخّرًا جدًّا", "title_fr": "Je me lève très tard", "src": "A1/L31.mp3"}, {"id": "L32", "day": 32, "title_ar": "يرتدي ثيابه كعام ١٩٧٥", "title_fr": "Il s'habille comme en 1975", "src": "A1/L32.mp3"}, {"id": "L33", "day": 33, "title_ar": "أريد الطاولة الهادئة", "title_fr": "Je voudrais la table calme", "src": "A1/L33.mp3"}, {"id": "L34", "day": 34, "title_ar": "لا بدّ من اختيار الحلوى", "title_fr": "Il faut choisir le dessert", "src": "A1/L34.mp3"}, {"id": "L35", "day": 35, "title_ar": "هذا لي وليس له", "title_fr": "C'est pour moi, pas pour lui", "src": "A1/L35.mp3"}, {"id": "L36", "day": 36, "title_ar": "وصفة: ساعتان من التمشّي", "title_fr": "Prescription : deux heures de flânerie", "src": "A1/L36.mp3"}, {"id": "L37", "day": 37, "title_ar": "استمعوا جيدًا لهذه المقدّمة!", "title_fr": "Écoutez bien cette introduction !", "src": "A1/L37.mp3"}, {"id": "L38", "day": 38, "title_ar": "سنستقلّ القطار الأخير", "title_fr": "On va prendre le dernier train", "src": "A1/L38.mp3"}, {"id": "L39", "day": 39, "title_ar": "سأجرّب هذه السترة", "title_fr": "Je vais essayer cette veste", "src": "A1/L39.mp3"}, {"id": "L40", "day": 40, "title_ar": "لقد وصلت للتوّ", "title_fr": "Elle vient d'arriver", "src": "A1/L40.mp3"}, {"id": "L41", "day": 41, "title_ar": "وجدنا كنزًا للتوّ", "title_fr": "Nous venons de trouver un trésor", "src": "A1/L41.mp3"}, {"id": "L42", "day": 42, "title_ar": "لماذا يبتسم هذا النادل؟", "title_fr": "Pourquoi ce garçon sourit-il ?", "src": "A1/L42.mp3"}, {"id": "L43", "day": 43, "title_ar": "موانع الاستعمال: الاجتماعات الطويلة", "title_fr": "Contre-indication : les réunions longues", "src": "A1/L43.mp3"}, {"id": "L44", "day": 44, "title_ar": "المظلّة الأقلّ ثمنًا", "title_fr": "Le parapluie moins cher", "src": "A1/L44.mp3"}, {"id": "L45", "day": 45, "title_ar": "معهم لا ملل أبدًا", "title_fr": "Avec eux, jamais d'ennui", "src": "A1/L45.mp3"}, {"id": "L46", "day": 46, "title_ar": "اشتريت الأسطوانة الخطأ", "title_fr": "J'ai acheté le mauvais disque", "src": "A1/L46.mp3"}, {"id": "L47", "day": 47, "title_ar": "نسي نظّارته", "title_fr": "Il a oublié ses lunettes", "src": "A1/L47.mp3"}, {"id": "L48", "day": 48, "title_ar": "أبحث عنه منذ الثلاثاء", "title_fr": "Je le cherche depuis mardi", "src": "A1/L48.mp3"}, {"id": "L49", "day": 49, "title_ar": "دخلت من باب المطبخ", "title_fr": "Elle est entrée par la cuisine", "src": "A1/L49.mp3"}, {"id": "L50", "day": 50, "title_ar": "فحصٌ صحي لإبريق قهوة", "title_fr": "Bilan de santé d'une cafetière", "src": "A1/L50.mp3"}, {"id": "L51", "day": 51, "title_ar": "هل تعرفين هذا اللحن؟", "title_fr": "Tu la connais, cette mélodie ?", "src": "A1/L51.mp3"}, {"id": "L52", "day": 52, "title_ar": "زرنا ثلاثة متاجر", "title_fr": "Nous avons visité trois boutiques", "src": "A1/L52.mp3"}, {"id": "L53", "day": 53, "title_ar": "قاس الخيّاط مرّتين", "title_fr": "Le tailleur a mesuré deux fois", "src": "A1/L53.mp3"}, {"id": "L54", "day": 54, "title_ar": "أحتفظ بها في حقيبتي", "title_fr": "Je les garde dans mon sac", "src": "A1/L54.mp3"}, {"id": "L55", "day": 55, "title_ar": "حالة طوارئ حلوى في الخامسة", "title_fr": "Urgence pâtissière à cinq heures", "src": "A1/L55.mp3"}, {"id": "L56", "day": 56, "title_ar": "جاء بلا حقيبته", "title_fr": "Il est venu sans sa valise", "src": "A1/L56.mp3"}, {"id": "L57", "day": 57, "title_ar": "إنه أنيقٌ كفيلم سينمائي", "title_fr": "C'est aussi élégant qu'un film", "src": "A1/L57.mp3"}, {"id": "L58", "day": 58, "title_ar": "خلط النادل الفواتير", "title_fr": "Le garçon a mélangé les additions", "src": "A1/L58.mp3"}, {"id": "L59", "day": 59, "title_ar": "علاجٌ لأحدٍ رمادي", "title_fr": "Remède contre un dimanche gris", "src": "A1/L59.mp3"}, {"id": "L60", "day": 60, "title_ar": "ستّون صباحًا في المقهى", "title_fr": "Soixante matins au café", "src": "A1/L60.mp3"}];
+    const toAr = n => String(n).padStart(2, '0').replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+    const listEl = document.getElementById('list');
+    const audioEl = document.getElementById('audio');
+    const nowEl = document.getElementById('nowPlaying');
+    const searchEl = document.getElementById('search');
+    const autoBtn = document.getElementById('autoNext');
+
+    let currentIdx = -1;
+    let autoContinue = true;
+    let rate = 1;
+
+    function render(filter = '') {
+      const q = filter.trim().toLowerCase();
+      listEl.innerHTML = '';
+      LESSONS.forEach((l, idx) => {
+        const hay = `${l.day} ${l.id} ${l.title_ar} ${l.title_fr}`.toLowerCase();
+        if (q && !hay.includes(q)) return;
+        const row = document.createElement('div');
+        row.className = 'item' + (idx === currentIdx ? ' active' : '');
+        row.dataset.idx = idx;
+        row.innerHTML = `
+          <div class="badge">${toAr(l.day)}</div>
+          <div class="titles">
+            <div class="title-ar">${l.title_ar}</div>
+            <div class="title-fr">${l.title_fr}</div>
+          </div>
+          <div class="play-icon">${idx === currentIdx ? '❚❚' : '▶'}</div>
+        `;
+        row.addEventListener('click', () => playIndex(idx, true));
+        listEl.appendChild(row);
+      });
+    }
+
+    function playIndex(idx, autoplay = true) {
+      if (idx < 0 || idx >= LESSONS.length) return;
+      if (idx === currentIdx && !audioEl.paused) {
+        audioEl.pause();
+        render(searchEl.value);
+        return;
+      }
+      currentIdx = idx;
+      const l = LESSONS[idx];
+      if (!audioEl.src.endsWith(l.src)) {
+        audioEl.src = l.src;
+      }
+      audioEl.playbackRate = rate;
+      nowEl.innerHTML = `اليوم ${toAr(l.day)} — ${l.title_ar} <span class="now-fr">${l.title_fr}</span>`;
+      if (autoplay) {
+        audioEl.play().catch(() => {});
+      }
+      render(searchEl.value);
+      const activeEl = listEl.querySelector('.item.active');
+      if (activeEl) activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+
+    audioEl.addEventListener('ended', () => {
+      if (autoContinue && currentIdx + 1 < LESSONS.length) {
+        playIndex(currentIdx + 1, true);
+      }
+    });
+    audioEl.addEventListener('play', () => { audioEl.playbackRate = rate; });
+
+    document.getElementById('prevBtn').addEventListener('click', () => playIndex(Math.max(0, currentIdx - 1), true));
+    document.getElementById('nextBtn').addEventListener('click', () => playIndex(Math.min(LESSONS.length - 1, currentIdx + 1), true));
+
+    autoBtn.addEventListener('click', () => {
+      autoContinue = !autoContinue;
+      autoBtn.classList.toggle('on', autoContinue);
+      autoBtn.textContent = autoContinue ? 'تشغيل متواصل: مفعّل' : 'تشغيل متواصل: متوقف';
+    });
+
+    document.querySelectorAll('.ctrl-btn.speed').forEach(btn => {
+      btn.addEventListener('click', () => {
+        rate = parseFloat(btn.dataset.rate);
+        audioEl.playbackRate = rate;
+        document.querySelectorAll('.ctrl-btn.speed').forEach(b => b.classList.toggle('active', b === btn));
+      });
+    });
+
+    searchEl.addEventListener('input', () => render(searchEl.value));
+
+    render();
+    const params = new URLSearchParams(location.search);
+    const wanted = (params.get('lesson') || '').toUpperCase();
+    if (wanted) {
+      const idx = LESSONS.findIndex(l => l.id === wanted || String(l.day) === wanted);
+      if (idx >= 0) playIndex(idx, false);
+    }
+  </script>
+</body>
+</html>
