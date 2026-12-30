@@ -4,17 +4,49 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>سلسلة قصص المقهى — التسجيلات الصوتية</title>
-  <meta http-equiv="refresh" content="0; url=fr/">
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; background: #f8f4ec; color: #26221e;
-           display: grid; place-items: center; min-height: 100vh; margin: 0; text-align: center; }
-    a { color: #8c4a32; font-weight: 700; text-decoration: none; border-bottom: 1.5px solid #8c4a32; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f8f4ec;
+      color: #26221e;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px;
+      text-align: center;
+    }
+    main { max-width: 520px; width: 100%; }
+    h1 { color: #26221e; margin-bottom: 18px; }
+    .cards { display: grid; gap: 12px; }
+    a.card {
+      display: block;
+      padding: 16px 20px;
+      border-radius: 12px;
+      background: #fffdf9;
+      border: 1.5px solid #d9cfc1;
+      color: #26221e;
+      text-decoration: none;
+      font-weight: 700;
+      transition: border-color 0.15s;
+    }
+    a.card:hover { border-color: #8c4a32; }
+    a.card span { display: block; font-weight: 400; color: #5c554e; font-size: 0.9rem; margin-top: 4px; direction: ltr; }
   </style>
 </head>
 <body>
   <main>
     <h1>سلسلة قصص المقهى لتعلّم اللغات</h1>
-    <p><a href="fr/">الانتقال إلى تسجيلات الفرنسية — المستويات A1 و A2 و B1 و B2 (Français)</a></p>
+    <div class="cards">
+      <a class="card" href="fr/">
+        الفرنسية في ستّين صباحًا — المستويات A1–B2
+        <span>Français · 240 tracks (A1, A2, B1, B2)</span>
+      </a>
+      <a class="card" href="tr/">
+        التركية في ستّين صباحًا — المستوى A1
+        <span>Türkçe · 60 tracks (A1)</span>
+      </a>
+    </div>
   </main>
 </body>
 </html>
