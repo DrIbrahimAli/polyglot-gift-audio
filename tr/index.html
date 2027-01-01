@@ -192,6 +192,7 @@
     <div class="header-links">
       <span class="pill">تسجيلات صوتية (128 kbps)</span>
       <a id="pdfLink" class="pill" href="#" target="_blank" rel="noopener" style="display:none">تحميل كتاب PDF ⬇</a>
+      <a id="ankiLink" class="pill" href="TR_A1_anki.tsv" download>بطاقات A1 (Anki TSV) ⬇</a>
       <a class="pill spotify" href="https://open.spotify.com/playlist/0lvreN78N8zLZCqGQ8Zt8J" target="_blank" rel="noopener">قائمة الأغاني على Spotify ♫</a>
       <a class="pill" href="../">كل اللغات ←</a>
     </div>
@@ -264,6 +265,11 @@
         } else {
           pdfLinkEl.style.display = 'none';
         }
+      }
+      const ankiEl = document.getElementById('ankiLink');
+      if (ankiEl) {
+        ankiEl.href = `TR_${currentLevel}_anki.tsv`;
+        ankiEl.textContent = `بطاقات ${currentLevel} (Anki TSV) ⬇`;
       }
       tabBtns.forEach(btn => {
         const active = btn.dataset.level === currentLevel;

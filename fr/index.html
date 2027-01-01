@@ -297,6 +297,7 @@
     <div class="header-links">
       <span class="pill">٦٠ تسجيلًا صوتيًا لكل مستوى بالفرنسية (128 kbps)</span>
       <a id="pdfLink" class="pill" href="FR_A1_Gift_screen.pdf" target="_blank" rel="noopener">تحميل كتاب A1 (PDF) ⬇</a>
+      <a id="ankiLink" class="pill" href="FR_A1_anki.tsv" download>بطاقات A1 (Anki TSV) ⬇</a>
       <a class="pill spotify" href="https://open.spotify.com/playlist/5FtIMbVwnhduFGHRd25KNP" target="_blank" rel="noopener">قائمة أغاني السبعينيات–التسعينيات على Spotify ♫</a>
       <a class="pill" href="../">كل اللغات ←</a>
     </div>
@@ -356,6 +357,7 @@
     const kickerEl = document.getElementById('kicker');
     const subtitleFrEl = document.getElementById('subtitleFr');
     const pdfLinkEl = document.getElementById('pdfLink');
+    const ankiLinkEl = document.getElementById('ankiLink');
     const tabBtns = document.querySelectorAll('.level-tab');
 
     let currentLevel = 'A1';
@@ -377,6 +379,10 @@
       if (pdfLinkEl) {
         pdfLinkEl.href = `FR_${currentLevel}_Gift_screen.pdf`;
         pdfLinkEl.textContent = `تحميل كتاب ${currentLevel} (PDF) ⬇`;
+      }
+      if (ankiLinkEl) {
+        ankiLinkEl.href = `FR_${currentLevel}_anki.tsv`;
+        ankiLinkEl.textContent = `بطاقات ${currentLevel} (Anki TSV) ⬇`;
       }
       tabBtns.forEach(btn => {
         const isActive = btn.dataset.level === currentLevel;
